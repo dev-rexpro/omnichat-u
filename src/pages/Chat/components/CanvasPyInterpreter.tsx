@@ -147,7 +147,7 @@ export default function CanvasPyInterpreter() {
   }
 
   return (
-    <div className="card bg-base-300 w-full h-full shadow-xl">
+    <div className="card bg-secondary w-full h-full shadow-xl">
       <div className="card-body">
         <div className="flex justify-between items-center mb-4">
           <span className="text-lg font-bold">
@@ -187,7 +187,7 @@ export default function CanvasPyInterpreter() {
               {showStopBtn && (
                 <Button
                   size="small"
-                  className="bg-base-100 ml-2"
+                  className="bg-background ml-2"
                   title={t('codeRunner.buttons.stop')}
                   onClick={() => interruptFn?.()}
                 >

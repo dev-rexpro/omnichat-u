@@ -781,7 +781,7 @@ export default function Settings() {
       <div className="grow flex flex-col md:flex-row">
         {/* Left panel, showing sections - Desktop version */}
         <div
-          className="hidden md:flex flex-col items-stretch px-4 border-r-2 border-base-200"
+          className="hidden md:flex flex-col items-stretch px-4 border-r-2 border-muted"
           role="complementary"
           aria-description="Settings sections"
           tabIndex={0}
@@ -810,7 +810,7 @@ export default function Settings() {
           aria-disabled={true}
         >
           <Dropdown
-            className="bg-base-200 w-full border-1 border-base-content/10 rounded-[8px] shadow-xs cursor-pointer p-2"
+            className="bg-muted w-full border-1 border-border rounded-[8px] shadow-xs cursor-pointer p-2"
             entity="tab"
             options={settingTabs.map((tab, idx) => ({
               label: tab.title,

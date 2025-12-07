@@ -2,30 +2,33 @@ import { cva, VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '../utils';
 
-const LabelVariants = cva('', {
-  variants: {
-    variant: {
-      default: '',
-      'group-title': 'block font-bold text-base-content text-start',
-      'fake-btn': 'text-center cursor-pointer',
-      btn: 'btn',
-      'btn-ghost': 'btn btn-ghost border-none',
-      'form-control': 'form-control flex flex-col justify-center',
-      'input-bordered':
-        'input input-bordered join-item grow flex items-center gap-2 focus-within:outline-1 focus-within:outline-offset-0'
+const LabelVariants = cva(
+  'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+  {
+    variants: {
+      variant: {
+        default: '',
+        'group-title': 'block font-bold text-foreground text-start',
+        'fake-btn': 'text-center cursor-pointer',
+        btn: 'inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors',
+        'btn-ghost': 'hover:bg-accent hover:text-accent-foreground',
+        'form-control': 'flex flex-col justify-center',
+        'input-bordered':
+          'flex h-10 w-full items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2',
+      },
+      size: {
+        default: '',
+        xs: 'text-xs',
+        icon: 'h-8 w-8 p-0',
+        'icon-xl': 'h-10 w-10 p-0 rounded-md',
+      },
     },
-    size: {
-      default: '',
-      xs: 'text-xs',
-      icon: 'w-8 h-8 p-0',
-      'icon-xl': 'w-8 h-8 p-0 rounded-[8px]',
+    defaultVariants: {
+      variant: 'default',
+      size: 'default',
     },
-  },
-  defaultVariants: {
-    variant: 'default',
-    size: 'default',
-  },
-});
+  }
+);
 
 export type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement> &
   VariantProps<typeof LabelVariants>;

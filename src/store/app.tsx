@@ -202,9 +202,9 @@ export const AppContextProvider = ({
     document.body.setAttribute('data-theme', theme);
 
     // Update <meta name="theme-color" />
-    if (document.getElementsByClassName('bg-base-300').length > 0) {
+    if (document.getElementsByClassName('bg-secondary').length > 0) {
       const color = window
-        .getComputedStyle(document.getElementsByClassName('bg-base-300')[0])
+        .getComputedStyle(document.getElementsByClassName('bg-secondary')[0])
         .getPropertyValue('background-color');
       document
         .querySelector('meta[name="theme-color"]')

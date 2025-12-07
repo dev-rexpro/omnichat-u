@@ -12,24 +12,28 @@ import {
 } from 'react';
 import { cn, throttle } from '../utils';
 
-const variants = cva('textarea min-h-auto resize-none', {
-  variants: {
-    variant: {
-      bordered: 'focus:outline-1 focus:outline-offset-0 inset-shadow-xs',
-      code: 'font-mono',
-      transparent:
-        'bg-transparent border-none outline-0 ring-0 focus:outline-0 focus:ring-0',
+const variants = cva(
+  'flex w-full rounded-md border border-input bg-background text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-auto resize-none',
+  {
+    variants: {
+      variant: {
+        default: 'px-3 py-2',
+        bordered: 'px-3 py-2',
+        code: 'font-mono px-3 py-2',
+        transparent:
+          'bg-transparent border-none outline-0 ring-0 focus:outline-0 focus:ring-0 focus-visible:ring-0',
+      },
+      size: {
+        default: 'min-h-[80px]',
+        full: 'w-full',
+      },
     },
-    size: {
-      default: 'h-24',
-      full: 'w-full',
+    defaultVariants: {
+      variant: 'default',
+      size: 'default',
     },
-  },
-  defaultVariants: {
-    variant: 'bordered',
-    size: 'default',
-  },
-});
+  }
+);
 
 export type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> &
   VariantProps<typeof variants>;

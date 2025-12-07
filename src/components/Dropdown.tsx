@@ -122,10 +122,10 @@ export function Dropdown<T extends DropdownOption>({
           </summary>
 
           {/* dropdown content */}
-          <div className="dropdown-content rounded-box bg-base-100 max-w-60 p-2 shadow-2xl">
+          <div className="dropdown-content rounded-md border border-input bg-popover text-popover-foreground shadow-md max-w-60 p-1 z-50">
             {filterable && (
               <Input
-                className="input-sm w-full focus:outline-base-content/30 p-2 mb-2 rounded-[8px]"
+                className="w-full p-2 mb-1 h-8 text-sm"
                 variant="input"
                 placeholder={t('dropdown.searchPlaceholder', { entity })}
                 value={filter}
@@ -135,13 +135,13 @@ export function Dropdown<T extends DropdownOption>({
             )}
 
             {filteredOptions.length === 0 && (
-              <div className="p-2 text-sm">{t('dropdown.noOptions')}</div>
+              <div className="p-2 text-sm text-muted-foreground">{t('dropdown.noOptions')}</div>
             )}
 
             {filteredOptions.length > 0 && (
               <ul
                 className={classNames({
-                  'flex flex-col gap-1 overflow-y-auto': true,
+                  'flex flex-col gap-0.5 overflow-y-auto': true,
                   'max-h-72': filterable,
                   'max-h-80': !filterable,
                 })}
@@ -150,10 +150,10 @@ export function Dropdown<T extends DropdownOption>({
                   <li key={option.value}>
                     <Button
                       className={classNames({
-                        'w-full flex gap-2 justify-start font-normal px-2': true,
-                        'rounded-[8px]': true,
-                        'btn-sm': optionsSize === 'small',
-                        'btn-active': isSelected(option),
+                        'w-full flex gap-2 justify-start font-normal px-2 h-auto py-1.5': true,
+                        'rounded-sm': true,
+                        'text-sm': optionsSize === 'small',
+                        'bg-accent': isSelected(option),
                       })}
                       variant="ghost"
                       onClick={handleSelect(option)}
