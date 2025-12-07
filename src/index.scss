@@ -1,17 +1,66 @@
 @use 'tailwindcss';
 
-@plugin 'daisyui' {
-  themes: all;
-}
-
 /* Highlight.js */
 @import url(highlight.js.scss);
+
+/* shadcn/ui CSS Variables */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+}
 
 .lucide {
   stroke-width: 1.5px;
 }
 
 html {
+  @apply bg-background text-foreground antialiased;
+}
+
+body {
+  @apply bg-background text-foreground font-sans;
 }
 
 .markdown {
@@ -38,25 +87,25 @@ html {
     @apply mb-2;
   }
   hr {
-    @apply my-4 border-base-content/20 border-1;
+    @apply my-4 border-border;
   }
   table {
-    @apply w-full border-collapse text-sm font-sans my-4 text-base-content;
+    @apply w-full border-collapse text-sm font-sans my-4 text-foreground;
   }
   thead {
-    @apply bg-base-200 text-base-content;
+    @apply bg-muted text-foreground;
   }
   th {
-    @apply border border-base-300 px-4 py-2 text-left font-semibold;
+    @apply border border-border px-4 py-2 text-left font-semibold;
   }
   td {
-    @apply border border-base-300 px-4 py-2 align-top;
+    @apply border border-border px-4 py-2 align-top;
   }
   tbody tr:nth-child(even) {
-    @apply bg-base-100;
+    @apply bg-background;
   }
   tbody tr:hover {
-    @apply bg-base-200;
+    @apply bg-muted;
   }
 }
 
@@ -65,7 +114,15 @@ html {
 }
 
 .chat-bubble {
-  @apply break-words max-sm:px-2;
+  @apply break-words max-sm:px-2 p-4 rounded-lg;
+}
+
+.chat-start .chat-bubble {
+  @apply bg-muted text-foreground;
+}
+
+.chat-end .chat-bubble {
+  @apply bg-primary text-primary-foreground ml-auto;
 }
 
 .markdown pre {
@@ -112,17 +169,4 @@ html {
 /* On hover, make it more prominent. This has limitations as explained. */
 *:hover {
   scrollbar-color: #888 transparent;
-}
-
-.chat-end .chat-bubble {
-  border-radius: 0.675rem 0 0.675rem 0.675rem;
-}
-
-.chat-start .chat-bubble {
-  border-radius: 0 0.675rem 0.675rem 0.675rem;
-}
-
-.chat-end .chat-bubble:before,
-.chat-start .chat-bubble:before {
-  display: none;
 }
